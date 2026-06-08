@@ -12,16 +12,25 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
 app.get("/", (req, res) => {
-  res.render("index.ejs");
+  res.render("index.ejs", {
+    content: "",
+    date: new Date().getFullYear(),
+  });
 });
 
 app.post("/search", async (req, res) => {
   const breed = req.body.breed.toLowerCase();
   try {
     const response = await axios.get(startAPI_URL + breed + endAPI_URL);
-    res.render("index.ejs", { image: response.data.message });
+    res.render("index.ejs", {
+      image: response.data.message,
+      date: new Date().getFullYear(),
+    });
   } catch (error) {
-    res.render("index.ejs", { error: "Breed not found." });
+    res.render("index.ejs", {
+      content: "Breed not found, try again!",
+      date: new Date().getFullYear(),
+    });
   }
 });
 
